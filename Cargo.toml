@@ -1,0 +1,15 @@
+[package]
+name = "date_picker"
+version = "0.5.5"
+edition = "2024"
+description = "DatePicker"
+authors = ["yoshitaka-k"]
+repository = "yoshitaka-k/date_picker"
+license = "Apache-2.0"
+
+[dependencies]
+egui = "0.36.1"
+egui_extras = { version = "0.36.1", features = ["svg"] }
+jiff = "0.2"
+
+eframe = { version = "0.36.1", features = ["persistence"] }

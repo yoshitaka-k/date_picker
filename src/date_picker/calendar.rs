@@ -143,10 +143,10 @@ impl Calendar<'_> {
         id: egui::Id,
         state: &mut SelectedState,
     ) {
-        let prev_svg = egui::Image::new(svg::ARROW_LEFT)
+        let prev_svg = egui::Image::new(svg::KEYBOARD_ARROW_LEFT)
             .tint(ui.visuals().text_color())
             .max_size(TOPBAR_ICON_SIZE);
-        let next_svg = egui::Image::new(svg::ARROW_RIGHT)
+        let next_svg = egui::Image::new(svg::KEYBOARD_ARROW_RIGHT)
             .tint(ui.visuals().text_color())
             .max_size(TOPBAR_ICON_SIZE);
 

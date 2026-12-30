@@ -10,6 +10,11 @@ const WINDOW_WIDTH: f32 = 320.0;
 /// ウィンドウの高さ
 const WINDOW_HEIGHT: f32 = 260.0;
 
+// 日付ピッカーの設定
+const SELECTED_COLOR: egui::Color32 = egui::Color32::from_rgb(166, 61, 92);
+const BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(150.0, 30.0);
+const BUTTON_FONT_SIZE: f32 = 20.0;
+const PUPUP_POSITION: egui::Pos2 = egui::Pos2::new(14.0, 54.0);
 fn main() -> eframe::Result {
     // ウィンドウオプションを作成
     let options = eframe::NativeOptions {
@@ -43,7 +48,12 @@ impl Render {
 impl eframe::App for Render {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         egui::CentralPanel::default().show(ui, |ui| {
-            ui.add(date_picker::DatePicker::new(&mut self.date));
+            ui.add_sized(BUTTON_SIZE,
+                date_picker::DatePicker::new(&mut self.date)
+                    .selected_color(SELECTED_COLOR)
+                    .button_font_size(BUTTON_FONT_SIZE)
+                    .pupup_position(PUPUP_POSITION)
+            );
         });
     }
 }

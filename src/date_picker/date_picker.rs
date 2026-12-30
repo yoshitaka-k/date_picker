@@ -63,7 +63,7 @@ impl<'a> DatePicker<'a> {
 impl egui::Widget for DatePicker<'_> {
     fn ui(self, ui: &mut egui::Ui) -> egui::Response {
         // SVG ローダーをインストールする
-        egui_extras::install_image_loaders(ui.ctx());
+        svg::install(ui.ctx());
 
         // 日付ピッカーの状態を保存するIDを生成する
         let id = ui.make_persistent_id(self.id);

@@ -2,8 +2,8 @@ use crate::{
     DEFAULT_LANG,
     DRAW_WIDTH, DATE_FORMAT,
     DATE_PICKER_ID,
-    font, lang, svg,
 };
+use crate::assets::{self, lang, svg};
 use crate::date_picker::{
     PickerState,
     calendar::Calendar,
@@ -74,9 +74,8 @@ impl<'a> DatePicker<'a> {
 /// 日付ピッカーを描画する
 impl egui::Widget for DatePicker<'_> {
     fn ui(self, ui: &mut egui::Ui) -> egui::Response {
-        // フォントと SVG をインストールする
-        font::install(ui.ctx());
-        svg::install(ui.ctx());
+        // アセットをインストールする
+        assets::install(ui.ctx());
 
         // 言語を設定
         lang::set(self.language);

@@ -1,6 +1,4 @@
-mod font;
-mod lang;
-mod svg;
+mod assets;
 mod date_picker;
 
 // 外部公開

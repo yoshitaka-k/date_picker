@@ -10,7 +10,7 @@ pub(crate) use generated::*;
 /// * `uri` - 画像の URI
 /// * `bytes` - 画像のバイト列
 /// * `return` - egui::ImageSource<'static>
-pub(crate) const fn bytes_source(uri: &'static str, bytes: &'static [u8]) -> egui::ImageSource<'static> {
+const fn bytes_source(uri: &'static str, bytes: &'static [u8]) -> egui::ImageSource<'static> {
     egui::ImageSource::Bytes {
         uri: std::borrow::Cow::Borrowed(uri),
         bytes: egui::load::Bytes::Static(bytes),

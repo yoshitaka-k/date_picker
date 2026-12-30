@@ -7,7 +7,7 @@ mod generated {
 
 /// egui に assets/fonts のフォントを登録する
 /// * `ctx` - コンテキスト
-pub fn install(ctx: &egui::Context) {
+pub(crate) fn install(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
 
     for &(name, bytes) in generated::FONTS {

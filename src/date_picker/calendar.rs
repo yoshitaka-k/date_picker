@@ -2,9 +2,9 @@ use crate::{
     DATE_DRAW_ID, CALENDAR_GRID_ID,
     TOPBAR_ICON_SIZE, TOPBAR_TEXT_SIZE,
     DAY_BUTTON_SIZE, GRID_SPACING,
-    WEEK_DAYS, WEEK_NAMES,
+    WEEK_DAYS,
     YearRange, MonthDirection,
-    svg,
+    lang, svg,
 };
 use crate::date_picker::{
     PickerState, SelectedState, SelectedResultState, Day,
@@ -110,7 +110,7 @@ impl Calendar<'_> {
             .spacing(GRID_SPACING)
             .striped(true)
             .show(ui, |ui| {
-                for week in WEEK_NAMES.iter() {
+                for week in lang::week_names().iter() {
                     ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(*week));
                 }
                 ui.end_row();
@@ -153,8 +153,7 @@ impl Calendar<'_> {
         ui.horizontal(|ui| {
             let available_width = ui.available_width();
 
-            let response = ui.add(egui::Button::new("Today"))
-                .on_hover_text("Today");
+            let response = ui.add(egui::Button::new(lang::current().button.today));
             let today_width = response.rect.width();
             if response.clicked() {
                 let today = jiff::Zoned::now().date();
@@ -168,16 +167,16 @@ impl Calendar<'_> {
             ui.add_space(((available_width - content_width) / 2.0 - today_width).max(0.0));
 
             let response = ui.add(egui::Button::new(prev_svg))
-                .on_hover_text("Previous month");
+                .on_hover_text(lang::current().tooltip.previous_month);
             if response.clicked() {
                 self.move_month(ui, id, state, MonthDirection::Prev);
             }
 
-            let label = format!("{:04}/{:02}/{:02}", state.year, state.month, state.day);
+            let label = format!("{:04}/{}/{:02}", state.year, lang::month(state.month), state.day);
             ui.label(egui::RichText::new(label).size(TOPBAR_TEXT_SIZE));
 
             let response = ui.add(egui::Button::new(next_svg))
-                .on_hover_text("Next month");
+                .on_hover_text(lang::current().tooltip.next_month);
             if response.clicked() {
                 self.move_month(ui, id, state, MonthDirection::Next);
             }
@@ -195,11 +194,13 @@ impl Calendar<'_> {
     ) {
         ui.horizontal(|ui| {
             let available_width = ui.available_width();
-            let content_width = 60.0;
+            let content_width = if lang::current().code == "ja" { 60.0 } else { 58.0 };
+
+            // 選択ボタンの幅に合わせてスペースを追加する
             ui.add_space((available_width - content_width).max(0.0));
 
             // 選択ボタンがクリックされた場合、選択状態を更新する
-            if ui.button("Selected").clicked() {
+            if ui.button(lang::current().button.selected).clicked() {
                 // 日付を更新する
                 *self.date = jiff::civil::Date::new(
                     state.year,

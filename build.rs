@@ -10,6 +10,16 @@ fn main() {
     let manifest_path = Path::new(&manifest_dir);
     let out_dir = env::var("OUT_DIR").unwrap();
 
+    // フォントのディレクトリを取得
+    let fonts_dir = manifest_path.join("assets/fonts");
+    println!("cargo:rerun-if-changed={}", fonts_dir.display());
+    build::fonts::generate_fonts_generated(&fonts_dir, &out_dir);
+
+    // 言語のディレクトリを取得
+    let lang_dir = manifest_path.join("assets/lang");
+    println!("cargo:rerun-if-changed={}", lang_dir.display());
+    build::lang::generate_lang_generated(&lang_dir, &out_dir);
+
     // SVGのディレクトリを取得
     let svg_dir = manifest_path.join("assets/svg");
     println!("cargo:rerun-if-changed={}", svg_dir.display());

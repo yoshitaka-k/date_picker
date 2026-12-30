@@ -1,7 +1,10 @@
 mod date_picker;
 mod calendar;
+
+// 外部公開
 pub use date_picker::DatePicker;
 
+// 必要なクレートをインポート
 use jiff::civil;
 
 /// 日付ピッカーの状態

@@ -1,7 +1,8 @@
 use crate::{
+    DEFAULT_LANG,
     DRAW_WIDTH, DATE_FORMAT,
     DATE_PICKER_ID,
-    svg,
+    font, lang, svg,
 };
 use crate::date_picker::{
     PickerState,
@@ -15,6 +16,7 @@ pub struct DatePicker<'a> {
     selected_color: Option<egui::Color32>,
     button_font_size: Option<f32>,
     pupup_position: Option<egui::Pos2>,
+    language: &'a str,
 }
 
 impl<'a> DatePicker<'a> {
@@ -28,6 +30,7 @@ impl<'a> DatePicker<'a> {
             selected_color: None,
             button_font_size: None,
             pupup_position: None,
+            language: DEFAULT_LANG,
         }
     }
 
@@ -57,13 +60,26 @@ impl<'a> DatePicker<'a> {
         self.pupup_position = Some(position);
         self
     }
+
+    /// 言語を設定する
+    /// * `lang` - 言語
+    /// * `return` - 日付ピッカー
+    #[inline]
+    pub fn language(mut self, language: &'a str) -> Self {
+        self.language = language;
+        self
+    }
 }
 
 /// 日付ピッカーを描画する
 impl egui::Widget for DatePicker<'_> {
     fn ui(self, ui: &mut egui::Ui) -> egui::Response {
-        // SVG ローダーをインストールする
+        // フォントと SVG をインストールする
+        font::install(ui.ctx());
         svg::install(ui.ctx());
+
+        // 言語を設定
+        lang::set(self.language);
 
         // 日付ピッカーの状態を保存するIDを生成する
         let id = ui.make_persistent_id(self.id);

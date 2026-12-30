@@ -15,6 +15,8 @@ const SELECTED_COLOR: egui::Color32 = egui::Color32::from_rgb(166, 61, 92);
 const BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(150.0, 30.0);
 const BUTTON_FONT_SIZE: f32 = 20.0;
 const PUPUP_POSITION: egui::Pos2 = egui::Pos2::new(14.0, 54.0);
+const LANGUAGE: &str = "ja";
+
 fn main() -> eframe::Result {
     // ウィンドウオプションを作成
     let options = eframe::NativeOptions {
@@ -36,6 +38,7 @@ fn main() -> eframe::Result {
 
 /// ウィンドウ描画
 struct Render {
+    // DatePickerに渡す日付
     date: jiff::civil::Date,
 }
 impl Render {
@@ -53,6 +56,7 @@ impl eframe::App for Render {
                     .selected_color(SELECTED_COLOR)
                     .button_font_size(BUTTON_FONT_SIZE)
                     .pupup_position(PUPUP_POSITION)
+                    .language(LANGUAGE)
             );
         });
     }

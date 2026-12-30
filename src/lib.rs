@@ -1,7 +1,12 @@
+mod font;
+mod lang;
 mod svg;
 mod date_picker;
+
+// 外部公開
 pub use date_picker::DatePicker;
 
+// 必要なクレートをインポート
 use egui::Vec2;
 
 /// 日付ピッカーの描画幅
@@ -14,6 +19,9 @@ const DATE_DRAW_ID: &str = "date_draw";
 
 /// 日付ピッカーの表示フォーマット
 const DATE_FORMAT: &str = "%Y/%m/%d";
+
+/// デフォルトの言語
+const DEFAULT_LANG: &str = "en";
 
 /// ボタンのテキストサイズ
 const TOPBAR_TEXT_SIZE: f32 = 14.0;
@@ -38,18 +46,6 @@ const DAY_BUTTON_SIZE: Vec2 = Vec2::new(
 
 /// 週の日数
 const WEEK_DAYS: usize = 7;
-
-/// 曜日の名前を返す
-/// * `return` - 日曜始まりの曜日の名前ベクタ
-const WEEK_NAMES: [&str; 7] = [
-    "Sun",
-    "Mon",
-    "Tue",
-    "Wed",
-    "Thu",
-    "Fri",
-    "Sat",
-];
 
 /// 年の範囲
 enum YearRange {
